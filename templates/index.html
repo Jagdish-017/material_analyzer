@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Material Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+
+        <img src="/static/logo.png.jpeg" class="logo">
+
+        <h2>Welcome Back</h2>
+
+        <p class="login-subtitle">
+            Login or register to access AI Material Duplicate Detection System
+        </p>
+
+        <div class="tab-buttons">
+            <button type="button" id="showLoginBtn">Login</button>
+            <button type="button" id="showRegisterBtn">Register</button>
+        </div>
+
+        <div id="loginForm">
+            <input type="text" id="username" placeholder="Enter Username">
+            <input type="password" id="password" placeholder="Enter Password">
+
+            <button type="button" id="loginBtn">
+                Login
+            </button>
+        </div>
+
+        <div id="registerForm" style="display:none;">
+            <input type="text" id="registerUsername" placeholder="Create Username">
+            <input type="password" id="registerPassword" placeholder="Create Password">
+
+            <button type="button" id="registerBtn">
+                Register
+            </button>
+        </div>
+
+        <p id="loginMsg"></p>
+
+    </div>
+</div>
+
+<div id="mainPage" class="container" style="display:none;">
+
+    <header>
+        <div class="header-left">
+            <img src="/static/logo.png.jpeg" class="header-logo">
+
+            <div>
+                <h1>AI Material Duplicate Detection System</h1>
+                <p>Intelligent Excel-Based Material Search Platform</p>
+            </div>
+        </div>
+
+        <div>
+            <p id="loggedUser" class="logged-user"></p>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <div class="box">
+            <h3 id="totalRows">0</h3>
+            <p>Total Materials</p>
+        </div>
+
+        <div class="box">
+            <h3 id="totalColumns">0</h3>
+            <p>Total Columns</p>
+        </div>
+
+        <div class="box">
+            <h3>AI</h3>
+            <p>Fuzzy Matching Engine</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Upload Excel File</h2>
+
+        <input type="file" id="excelFile" accept=".xlsx">
+
+        <button onclick="uploadFile()">
+            Upload File
+        </button>
+
+        <p id="uploadMessage"></p>
+    </div>
+
+    <div class="card" id="excelPreview" style="display:none;">
+        <div class="result-header">
+            <h2>Uploaded Excel Data</h2>
+        </div>
+
+        <div class="table-container">
+            <table id="excelTable"></table>
+        </div>
+    </div>
+
+    <div class="card" id="searchSection" style="display:none;">
+        <h2>Search Material</h2>
+
+        <label>Select Material Column</label>
+        <select id="columnSelect"></select>
+
+        <label>Enter Material Name / Code</label>
+        <input type="text" id="materialInput" placeholder="Example: BRAKE HUB 4000TON">
+
+        <label>Similarity Level</label>
+        <input type="range" id="threshold" min="40" max="100" value="60">
+
+        <span id="thresholdValue">60%</span>
+
+        <br><br>
+
+        <button onclick="searchMaterial()">
+            Check Duplicate
+        </button>
+
+        <div id="resultMessage"></div>
+    </div>
+
+    <div class="card" id="resultSection" style="display:none;">
+        <div class="result-header">
+            <h2>Search Results</h2>
+
+            <button onclick="downloadCSV()">
+                Download Report
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Excel Row</th>
+                        <th>Material Name</th>
+                        <th>Similarity %</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
